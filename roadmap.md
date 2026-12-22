@@ -1,3 +1,4 @@
 # Current tasks
-- [x] Recreate the supplied Real workspace and add polished interaction animations.
-- [x] Check the welcome screen, editor tabs, settings, and interface-only actions in the browser.
+- [ ] Recreate the full-page settings sidebar and supplied Behavior screen.
+- [ ] Connect existing appearance/editor controls and verify settings interactions.
+- [ ] Match other sections exactly once their reference screenshots are provided.

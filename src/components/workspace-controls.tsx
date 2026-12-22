@@ -1,7 +1,6 @@
 import { type ReactNode } from "react";
-import { Code2, Minus, Plus, Settings, Users } from "lucide-react";
+import { Code2, Users } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { Switch } from "@/components/ui/switch";
 
 export function RealMark({ small = false }: { small?: boolean }) {
   return (
@@ -37,25 +36,7 @@ export function RobloxMark() {
   );
 }
 
-export function WorkspaceDialog({
-  modal,
-  setModal,
-  motion,
-  setMotion,
-  lineNumbers,
-  setLineNumbers,
-  fontSize,
-  setFontSize,
-}: {
-  modal: string | null;
-  setModal: (value: string | null) => void;
-  motion: boolean;
-  setMotion: (value: boolean) => void;
-  lineNumbers: boolean;
-  setLineNumbers: (value: boolean) => void;
-  fontSize: number;
-  setFontSize: React.Dispatch<React.SetStateAction<number>>;
-}) {
+export function WorkspaceDialog({ modal, setModal }: { modal: string | null; setModal: (value: string | null) => void }) {
   return (
     <Dialog
       open={modal !== null}
@@ -65,46 +46,10 @@ export function WorkspaceDialog({
     >
       <DialogContent className="real-dialog">
         <div className="dialog-icon">
-          {modal === "Settings" ? <Settings size={23} /> : modal === "Clients" ? <Users size={23} /> : <RealMark />}
+          {modal === "Clients" ? <Users size={23} /> : <RealMark />}
         </div>
         <DialogTitle>{modal}</DialogTitle>
-        <DialogDescription>
-          {modal === "Settings"
-            ? "Make the workspace feel like yours."
-            : "This workspace is an interface-only recreation of Real."}
-        </DialogDescription>
-        {modal === "Settings" ? (
-          <div className="settings-list">
-            <label>
-              <span>
-                <strong>Interface animations</strong>
-                <small>Smooth transitions and interaction effects</small>
-              </span>
-              <Switch checked={motion} onCheckedChange={setMotion} aria-label="Interface animations" />
-            </label>
-            <label>
-              <span>
-                <strong>Line numbers</strong>
-                <small>Show line numbers in the script editor</small>
-              </span>
-              <Switch checked={lineNumbers} onCheckedChange={setLineNumbers} aria-label="Line numbers" />
-            </label>
-            <div className="font-setting">
-              <span>
-                <strong>Editor font size</strong>
-                <small>{fontSize}px</small>
-              </span>
-              <div className="font-controls">
-                <IconButton label="Decrease font size" onClick={() => setFontSize((n) => Math.max(10, n - 1))}>
-                  <Minus />
-                </IconButton>
-                <IconButton label="Increase font size" onClick={() => setFontSize((n) => Math.min(24, n + 1))}>
-                  <Plus />
-                </IconButton>
-              </div>
-            </div>
-          </div>
-        ) : (
+        <DialogDescription>This workspace is an interface-only recreation of Real.</DialogDescription>
           <div className="dialog-empty">
             <Code2 size={28} />
             <p>
@@ -121,7 +66,6 @@ export function WorkspaceDialog({
                         : "Output stays in this session only."}
             </p>
           </div>
-        )}
         <button className="dialog-done" onClick={() => setModal(null)}>
           Done
         </button>

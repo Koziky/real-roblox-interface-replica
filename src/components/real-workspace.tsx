@@ -37,6 +37,7 @@ import {
 } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { RealMark, IconButton, RobloxMark, WorkspaceDialog } from "./workspace-controls";
+import { RealSettings } from "./real-settings";
 
 const route = getRouteApi("/");
 type ScriptTab = { id: string; name: string; code: string };
@@ -67,6 +68,8 @@ export function RealWorkspace() {
   const [hubSearch, setHubSearch] = useState("");
   const [fontSize, setFontSize] = useState(14);
   const inputRef = useRef<HTMLInputElement>(null);
+  const [notificationPosition, setNotificationPosition] = useState("Bottom Right");
+  const isSettings = selected.startsWith("settings:");
   const active = tabs.find((t) => t.id === selected);
   const isWelcome = !active && selected !== "hub";
   const notify = (message: string) => setToast(message);
@@ -132,7 +135,7 @@ export function RealWorkspace() {
               <Globe />
               Script Hub
             </button>
-            <button onClick={() => setModal("Settings")}>
+            <button onClick={() => select("settings:Behavior")}>
               <Settings />
               Settings
             </button>
@@ -184,7 +187,7 @@ export function RealWorkspace() {
           </IconButton>
         </div>
       </header>
-      <div className="app-body">
+      {isSettings ? <RealSettings category={selected.slice(9)} onCategory={(category) => select(`settings:${category}`)} onClose={() => select("welcome")} motion={motion} setMotion={setMotion} lineNumbers={lineNumbers} setLineNumbers={setLineNumbers} fontSize={fontSize} setFontSize={setFontSize} position={notificationPosition} setPosition={setNotificationPosition} notify={notify} /> : <div className="app-body">
         <aside className="explorer">
           <div className="explorer-inner">
             <div className="explorer-heading">
@@ -192,7 +195,7 @@ export function RealWorkspace() {
               <IconButton label="New script" onClick={() => newTab()}>
                 <Plus />
               </IconButton>
-              <IconButton label="Explorer settings" onClick={() => setModal("Settings")}>
+              <IconButton label="Explorer settings" onClick={() => select("settings:Behavior")}>
                 <Settings />
               </IconButton>
             </div>
@@ -565,14 +568,14 @@ export function RealWorkspace() {
             </div>
           </section>
         </section>
-      </div>
+      </div>}
       {hydrated && (
         <span className="sr-only" data-testid="workspace-ready">
           Workspace ready
         </span>
       )}
       {toast && (
-        <div className="toast" role="status">
+        <div className={`toast toast-${notificationPosition.toLowerCase().replace(" ", "-")}`} role="status">
           <Check size={15} />
           {toast}
         </div>
@@ -580,12 +583,6 @@ export function RealWorkspace() {
       <WorkspaceDialog
         modal={modal}
         setModal={setModal}
-        motion={motion}
-        setMotion={setMotion}
-        lineNumbers={lineNumbers}
-        setLineNumbers={setLineNumbers}
-        fontSize={fontSize}
-        setFontSize={setFontSize}
       />
     </main>
   );
