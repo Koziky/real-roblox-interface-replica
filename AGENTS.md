@@ -45,3 +45,7 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Workspace architecture
+- Keep the Real interface as a client-interactive workspace within the index route; it is a UI demonstration, not a Roblox execution or injection service.
+- Keep palette, typography, and motion definitions in src/styles.css so all workspace surfaces remain consistent.
