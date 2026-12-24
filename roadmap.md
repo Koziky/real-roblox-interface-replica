@@ -1,4 +1,6 @@
 # Current tasks
-- [ ] Recreate the full-page settings sidebar and supplied Behavior screen.
-- [ ] Connect existing appearance/editor controls and verify settings interactions.
-- [ ] Match other sections exactly once their reference screenshots are provided.
+- [ ] Match the supplied Home, Real dropdown, Appearance, and Behavior layouts.
+- [ ] Add tab/editor/explorer/output context menus with nested controls.
+- [ ] Wire session preferences, tab organization, editing tools, and script exports.
+- [ ] Verify interactions, lint, tests, and desktop/small-screen layouts.
+- [ ] Exact remaining settings and Script Hub content need their original references and a connected script catalog.
